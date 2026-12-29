@@ -1,41 +1,201 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Compra Certa Obra</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      text-align: center;
-    }
-    main { padding: 30px; }
-    h1 { color: #ff9f32; }
-    p { color: #cbd5e1; line-height: 1.6; }
-    a {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 13px 22px;
-      background: #ff9f32;
-      color: #101827;
-      text-decoration: none;
-      border-radius: 8px;
-      font-weight: bold;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102b46">
+<meta name="description" content="Organize materiais, compras e custos da sua obra com o Compra Certa Obra.">
+<title>Compra Certa Obra</title>
+<style>
+:root{--navy:#102b46;--navy2:#183e60;--orange:#f28c28;--bg:#f3f6f9;--card:#fff;--text:#1d2935;--muted:#667586;--line:#e2e8ef;--green:#168451;--red:#c74646;--shadow:0 8px 24px rgba(16,43,70,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:1180px;margin:auto;min-height:100vh;padding-bottom:40px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 20px 18px;border-radius:0 0 22px 22px;box-shadow:var(--shadow)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:14px;background:var(--orange);display:grid;place-items:center;font-size:25px;box-shadow:0 4px 12px #0003}.brand h1{font-size:20px;line-height:1.1;margin:0}.brand small{color:#c9d7e4}.header-actions{display:flex;gap:8px}.icon-btn{background:#ffffff18;color:#fff;border:1px solid #ffffff35;border-radius:11px;padding:9px 11px}
+.header-sub{margin:17px 0 0;color:#dce7f0;font-size:13px}.nav{display:flex;gap:7px;overflow:auto;padding:14px 16px 4px;scrollbar-width:none}.nav button{white-space:nowrap;background:#fff;color:var(--muted);border:1px solid var(--line);padding:10px 14px;border-radius:999px;font-weight:650}.nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{padding:16px}.page{display:none}.page.active{display:block}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 15px}.section-head h2{margin:0;font-size:21px;color:var(--navy)}.muted{color:var(--muted)}.small{font-size:12px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:14px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0}.span-3{grid-column:span 3}.span-4{grid-column:span 4}.span-5{grid-column:span 5}.span-6{grid-column:span 6}.span-7{grid-column:span 7}.span-8{grid-column:span 8}.span-12{grid-column:span 12}
+.stat{display:flex;align-items:center;gap:12px}.stat-icon{width:42px;height:42px;border-radius:13px;background:#fff2e5;color:var(--orange);display:grid;place-items:center;font-size:21px}.stat strong{display:block;font-size:20px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.btn{background:var(--navy);color:white;border-radius:11px;padding:10px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn.orange{background:var(--orange);color:#241605}.btn.light{background:#edf2f6;color:var(--navy)}.btn.danger{background:#fff0f0;color:var(--red)}.btn.outline{background:#fff;color:var(--navy);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.full{width:100%}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d7e0e8;border-radius:10px;background:#fff;color:var(--text);outline:none}input:focus,select:focus,textarea:focus{border-color:#6595bd;box-shadow:0 0 0 3px #6595bd22}label{display:block;font-size:12px;font-weight:700;color:#536273;margin:0 0 6px}.field{margin-bottom:12px}.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.list{display:flex;flex-direction:column;gap:9px}.item{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff}.item-main{flex:1;min-width:0}.item-main strong{display:block;overflow-wrap:anywhere}.item-main small{color:var(--muted)}.item-actions{display:flex;gap:6px;align-items:center}.tag{font-size:11px;font-weight:750;border-radius:999px;padding:4px 8px;background:#edf2f6;color:#536273}.tag.done{background:#e5f5ec;color:var(--green)}.tag.pending{background:#fff2df;color:#a65c0b}
+.empty{text-align:center;padding:28px 14px;color:var(--muted)}.empty b{display:block;color:var(--navy);margin-bottom:4px}.progress{height:9px;border-radius:99px;background:#edf1f5;overflow:hidden}.progress>i{display:block;height:100%;background:var(--green);border-radius:99px}
+.material-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.material-row{border:1px solid var(--line);border-radius:12px;padding:12px}.material-row .topline{display:flex;justify-content:space-between;gap:8px}.material-row strong{font-size:14px}.material-row small{color:var(--muted)}.material-row .bottomline{display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:8px}
+.offer{display:flex;gap:13px;align-items:center;background:linear-gradient(120deg,#fff8ef,#fff);border:1px solid #f5d9b9;border-radius:14px;padding:13px}.offer-icon{width:48px;height:48px;border-radius:13px;background:#ffe8cf;display:grid;place-items:center;font-size:25px}.offer-content{flex:1}.offer-content b{display:block}.offer a{display:inline-block;color:#a85c0b;font-weight:800;text-decoration:none;margin-top:3px}
+.notice{padding:11px 13px;border-radius:11px;background:#eef5fb;color:#31516c;font-size:13px;border:1px solid #d7e6f2}.notice.warn{background:#fff7e9;border-color:#f2dfb8;color:#80520e}.divider{height:1px;background:var(--line);margin:14px 0}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#10203099;z-index:20;padding:16px;align-items:center;justify-content:center}.modal-backdrop.show{display:flex}.modal{background:#fff;width:min(560px,100%);max-height:90vh;overflow:auto;border-radius:18px;padding:19px;box-shadow:0 20px 70px #0004}.modal h3{margin:0 0 15px;color:var(--navy)}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#142d43;color:#fff;padding:11px 17px;border-radius:999px;box-shadow:var(--shadow);z-index:50;display:none;max-width:90%;text-align:center}.toast.show{display:block}
+footer{text-align:center;color:#8492a0;font-size:11px;padding:25px 16px}
+.check{width:19px;height:19px;accent-color:var(--green)}
+@media(max-width:760px){.span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}.material-grid{grid-template-columns:1fr}.section-head{align-items:flex-start}.section-head .btn{white-space:nowrap}.header-actions .txt{display:none}}
+@media(min-width:761px){main{padding:22px}.nav{padding-left:22px}}
+@media print{body{background:#fff}.no-print,header,.nav,footer,.item-actions,.btn{display:none!important}.app,main{max-width:none;padding:0}.page{display:none!important}#page-reports{display:block!important}.card{box-shadow:none;border:1px solid #bbb;break-inside:avoid}.print-only{display:block!important}}
+.print-only{display:none}
+</style>
 </head>
 <body>
-  <main>
-    <h1>Compra Certa Obra</h1>
-    <p>Organize seus materiais, controle seus gastos e encontre ofertas para sua obra.</p>
-    <a href="./ofertas.json">Consultar ofertas disponíveis</a>
-  </main>
+<div class="app">
+<header class="no-print">
+ <div class="top">
+  <div class="brand"><div class="logo">🏗️</div><div><h1>Compra Certa Obra</h1><small>Planeje. Compre. Economize.</small></div></div>
+  <div class="header-actions"><button class="icon-btn" onclick="showPage('settings')" title="Configurações">⚙️ <span class="txt">Configurações</span></button></div>
+ </div>
+ <p class="header-sub">Organize materiais, acompanhe compras e controle os custos da sua obra.</p>
+</header>
+<nav class="nav no-print" aria-label="Navegação principal">
+ <button class="active" data-page="dashboard" onclick="showPage('dashboard')">🏠 Visão geral</button>
+ <button data-page="projects" onclick="showPage('projects')">🏗️ Minhas obras</button>
+ <button data-page="materials" onclick="showPage('materials')">🧱 Materiais</button>
+ <button data-page="offers" onclick="showPage('offers')">🛒 Ofertas</button>
+ <button data-page="reports" onclick="showPage('reports')">📄 Relatórios</button>
+ <button data-page="settings" onclick="showPage('settings')">⚙️ Configurações</button>
+</nav>
+<main>
+<section class="page active" id="page-dashboard">
+ <div class="section-head"><div><h2>Visão geral</h2><div class="muted small" id="welcomeText">Resumo das suas obras</div></div><button class="btn orange" onclick="openProjectModal()">＋ Nova obra</button></div>
+ <div class="grid">
+  <div class="card span-3"><div class="stat"><div class="stat-icon">🏗️</div><div><strong id="statProjects">0</strong><span>Obras cadastradas</span></div></div></div>
+  <div class="card span-3"><div class="stat"><div class="stat-icon">🧱</div><div><strong id="statItems">0</strong><span>Materiais cadastrados</span></div></div></div>
+  <div class="card span-3"><div class="stat"><div class="stat-icon">🛍️</div><div><strong id="statBought">0</strong><span>Itens comprados</span></div></div></div>
+  <div class="card span-3"><div class="stat"><div class="stat-icon">💰</div><div><strong id="statCost">R$ 0,00</strong><span>Total previsto</span></div></div></div>
+  <div class="card span-7"><div class="section-head"><h2 style="font-size:17px">Minhas obras</h2><button class="btn light" onclick="showPage('projects')">Ver todas</button></div><div id="dashboardProjects" class="list"></div></div>
+  <div class="card span-5"><h2 style="font-size:17px;margin:2px 0 12px">Resumo das compras</h2><div class="stat"><div><strong id="summaryBought">0%</strong><span> dos itens comprados</span></div></div><div class="progress" style="margin:12px 0 15px"><i id="summaryProgress" style="width:0%"></i></div><div class="notice">Dica: registre o preço unitário de cada material para acompanhar o orçamento da obra.</div></div>
+  <div class="card span-12"><div class="section-head"><h2 style="font-size:17px">Ofertas para sua obra</h2><button class="btn light" onclick="showPage('offers')">Ver ofertas</button></div><div id="dashboardOffers"></div></div>
+ </div>
+</section>
+
+<section class="page" id="page-projects">
+ <div class="section-head"><div><h2>Minhas obras</h2><div class="muted small">Cadastre e organize suas construções e reformas.</div></div><button class="btn orange" onclick="openProjectModal()">＋ Nova obra</button></div>
+ <div id="projectsList" class="grid"></div>
+</section>
+
+<section class="page" id="page-materials">
+ <div class="section-head"><div><h2>Materiais</h2><div class="muted small">Cadastre quantidades, preços e acompanhe suas compras.</div></div><button class="btn orange" onclick="openMaterialModal()">＋ Adicionar</button></div>
+ <div class="card" style="margin-bottom:14px">
+  <div class="row">
+   <div class="field"><label for="filterProject">Filtrar por obra</label><select id="filterProject" onchange="renderMaterials()"><option value="all">Todas as obras</option></select></div>
+   <div class="field"><label for="filterStatus">Situação</label><select id="filterStatus" onchange="renderMaterials()"><option value="all">Todas</option><option value="pending">Pendentes</option><option value="bought">Comprados</option></select></div>
+  </div>
+  <div class="field" style="margin:0"><label for="searchMaterial">Buscar material</label><input id="searchMaterial" placeholder="Ex.: cimento, areia, piso..." oninput="renderMaterials()"></div>
+ </div>
+ <div class="card"><div id="materialsList"></div></div>
+</section>
+
+<section class="page" id="page-offers">
+ <div class="section-head"><div><h2>Ofertas para sua obra</h2><div class="muted small">Produtos indicados por meio dos seus links de afiliado.</div></div><button class="btn light" onclick="refreshOffers()">↻ Atualizar</button></div>
+ <div class="notice warn" style="margin-bottom:14px">Publicidade · Os links podem gerar comissão para o responsável pelo aplicativo, sem custo adicional ao comprador.</div>
+ <div id="offersList" class="grid"></div>
+ <div class="small muted" id="offersStatus" style="margin-top:12px"></div>
+</section>
+
+<section class="page" id="page-reports">
+ <div class="section-head no-print"><div><h2>Relatórios</h2><div class="muted small">Resumo de materiais, compras e custos.</div></div><button class="btn orange" onclick="printReport()">📄 Gerar PDF</button></div>
+ <div class="card">
+  <div class="row no-print"><div class="field"><label for="reportProject">Selecionar obra</label><select id="reportProject" onchange="renderReport()"><option value="all">Todas as obras</option></select></div></div>
+  <div id="reportContent"></div>
+ </div>
+</section>
+
+<section class="page" id="page-settings">
+ <div class="section-head"><div><h2>Configurações</h2><div class="muted small">Personalize o aplicativo e gerencie seus dados.</div></div></div>
+ <div class="grid">
+  <div class="card span-6">
+   <h3 style="margin-top:0;color:var(--navy)">Ofertas e publicidade</h3>
+   <p class="muted small">As ofertas são atualizadas automaticamente por uma fonte oficial do Compra Certa Obra. O endereço de publicação é fixo no aplicativo e não pode ser alterado por esta tela.</p>
+   <div class="notice">A lista de produtos e os links de afiliado são administrados remotamente pelo responsável pelo aplicativo. Toque abaixo para buscar as ofertas mais recentes.</div>
+   <div class="form-actions" style="margin-top:12px"><button class="btn light" onclick="refreshOffers()">↻ Atualizar ofertas</button></div>
+  </div>
+  <div class="card span-6">
+   <h3 style="margin-top:0;color:var(--navy)">Backup dos dados</h3>
+   <p class="muted small">Seus dados ficam armazenados neste aparelho/navegador. Faça uma cópia de segurança antes de trocar de aparelho ou limpar os dados do aplicativo.</p>
+   <div class="form-actions"><button class="btn" onclick="exportBackup()">⬇ Exportar backup</button><button class="btn light" onclick="document.getElementById('importFile').click()">⬆ Importar backup</button><input id="importFile" type="file" accept="application/json,.json" hidden onchange="importBackup(event)"></div>
+   <div class="divider"></div>
+   <button class="btn danger" onclick="clearAllData()">Apagar todos os dados</button>
+  </div>
+  <div class="card span-12">
+   <h3 style="margin-top:0;color:var(--navy)">Sobre o Compra Certa Obra</h3>
+   <p class="muted">Versão 1.0.0 · Aplicativo de organização de compras e custos de construção.</p>
+   <p class="small muted">O aplicativo funciona sem conta e mantém os registros localmente. Os cálculos e estimativas são auxiliares; confira medidas, especificações e recomendações do fabricante antes de comprar materiais.</p>
+   <p class="small muted">Privacidade: os dados de obras e materiais são armazenados no dispositivo. A consulta de ofertas remotas exige conexão com a internet e consulta somente a fonte remota oficial de ofertas do aplicativo.</p>
+  </div>
+ </div>
+</section>
+</main>
+<footer>COMPRA CERTA OBRA · Organização inteligente para sua construção.</footer>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modal-head"><h3 id="modalTitle">Novo cadastro</h3><button class="btn light" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+const STORAGE_KEY='compra_certa_obra_v1';
+// Endereço oficial das ofertas: fixo nesta versão do aplicativo.
+const REMOTE_OFFERS_URL='https://peppa0lunna-source.github.io/compracertaobra/ofertas.json';
+const DEFAULT_STATE={projects:[],materials:[],configUrl:REMOTE_OFFERS_URL,offers:[]};
+let state=loadState();
+let editingProject=null,editingMaterial=null;
+const money=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(n)||0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+function loadState(){try{const x=JSON.parse(localStorage.getItem(STORAGE_KEY));return {...DEFAULT_STATE,...(x||{}),configUrl:REMOTE_OFFERS_URL}}catch(e){return structuredClone(DEFAULT_STATE)}}
+function saveState(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state));renderAll()}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}
+function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));if(name==='reports')renderReport();if(name==='offers')renderOffers()}
+function openModal(title,html){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=html;document.getElementById('modalBackdrop').classList.add('show')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('show')}
+function projectName(id){return state.projects.find(p=>p.id===id)?.name||'Obra não encontrada'}
+function openProjectModal(id=null){editingProject=id;const p=state.projects.find(x=>x.id===id)||{};openModal(id?'Editar obra':'Nova obra',`
+ <form onsubmit="saveProject(event)">
+  <div class="field"><label>Nome da obra *</label><input id="pName" required maxlength="70" value="${esc(p.name||'')}" placeholder="Ex.: Reforma da cozinha"></div>
+  <div class="field"><label>Endereço ou referência (opcional)</label><input id="pAddress" maxlength="120" value="${esc(p.address||'')}" placeholder="Bairro, cidade ou endereço"></div>
+  <div class="field"><label>Orçamento disponível (R$)</label><input id="pBudget" type="number" min="0" step="0.01" value="${Number(p.budget)||''}" placeholder="Ex.: 15000"></div>
+  <div class="form-actions"><button class="btn orange" type="submit">Salvar obra</button><button class="btn light" type="button" onclick="closeModal()">Cancelar</button></div>
+ </form>`)}
+function saveProject(e){e.preventDefault();const obj={id:editingProject||uid(),name:document.getElementById('pName').value.trim(),address:document.getElementById('pAddress').value.trim(),budget:Number(document.getElementById('pBudget').value)||0,updatedAt:new Date().toISOString()};if(editingProject)state.projects=state.projects.map(p=>p.id===editingProject?{...p,...obj}:p);else state.projects.push(obj);closeModal();saveState();toast('Obra salva com sucesso!')}
+function deleteProject(id){const count=state.materials.filter(m=>m.projectId===id).length;if(!confirm(`Excluir "${projectName(id)}"? ${count?`Os ${count} materiais vinculados também serão excluídos.`:''}`))return;state.projects=state.projects.filter(p=>p.id!==id);state.materials=state.materials.filter(m=>m.projectId!==id);saveState();toast('Obra excluída.')}
+function openMaterialModal(id=null){editingMaterial=id;const m=state.materials.find(x=>x.id===id)||{};if(!state.projects.length){toast('Cadastre uma obra antes de adicionar materiais.');openProjectModal();return}
+ const opts=state.projects.map(p=>`<option value="${p.id}" ${m.projectId===p.id?'selected':''}>${esc(p.name)}</option>`).join('');
+ openModal(id?'Editar material':'Adicionar material',`
+ <form onsubmit="saveMaterial(event)">
+  <div class="field"><label>Obra *</label><select id="mProject" required>${opts}</select></div>
+  <div class="field"><label>Nome do material *</label><input id="mName" required maxlength="80" value="${esc(m.name||'')}" placeholder="Ex.: Cimento CP-II"></div>
+  <div class="row"><div class="field"><label>Quantidade *</label><input id="mQty" required type="number" min="0.001" step="0.001" value="${m.qty??1}"></div><div class="field"><label>Unidade</label><select id="mUnit">${['un','saco','kg','g','m','m²','m³','litro','barra','caixa','rolo','lata','pacote'].map(u=>`<option ${m.unit===u?'selected':''}>${u}</option>`).join('')}</select></div></div>
+  <div class="row"><div class="field"><label>Preço unitário (R$)</label><input id="mPrice" type="number" min="0" step="0.01" value="${m.price??''}" placeholder="0,00"></div><div class="field"><label>Categoria</label><select id="mCategory">${['Alvenaria','Cimento e agregados','Pisos e revestimentos','Pintura','Elétrica','Hidráulica','Ferramentas','Acabamento','Outros'].map(c=>`<option ${m.category===c?'selected':''}>${c}</option>`).join('')}</select></div></div>
+  <div class="field"><label>Observações (opcional)</label><textarea id="mNotes" rows="2" maxlength="240" placeholder="Marca, medida, especificação...">${esc(m.notes||'')}</textarea></div>
+  <div class="form-actions"><button class="btn orange" type="submit">Salvar material</button><button class="btn light" type="button" onclick="closeModal()">Cancelar</button></div>
+ </form>`)}
+function saveMaterial(e){e.preventDefault();const obj={id:editingMaterial||uid(),projectId:document.getElementById('mProject').value,name:document.getElementById('mName').value.trim(),qty:Number(document.getElementById('mQty').value),unit:document.getElementById('mUnit').value,price:Number(document.getElementById('mPrice').value)||0,category:document.getElementById('mCategory').value,notes:document.getElementById('mNotes').value.trim(),bought:state.materials.find(m=>m.id===editingMaterial)?.bought||false,updatedAt:new Date().toISOString()};if(editingMaterial)state.materials=state.materials.map(m=>m.id===editingMaterial?obj:m);else state.materials.push(obj);closeModal();saveState();toast('Material salvo!')}
+function toggleBought(id){state.materials=state.materials.map(m=>m.id===id?{...m,bought:!m.bought}:m);saveState()}
+function deleteMaterial(id){if(!confirm('Excluir este material?'))return;state.materials=state.materials.filter(m=>m.id!==id);saveState();toast('Material excluído.')}
+function materialTotal(m){return (Number(m.qty)||0)*(Number(m.price)||0)}
+function renderDashboard(){const total=state.materials.length,bought=state.materials.filter(m=>m.bought).length,cost=state.materials.reduce((a,m)=>a+materialTotal(m),0),pct=total?Math.round(bought/total*100):0;
+ document.getElementById('statProjects').textContent=state.projects.length;document.getElementById('statItems').textContent=total;document.getElementById('statBought').textContent=bought;document.getElementById('statCost').textContent=money(cost);document.getElementById('summaryBought').textContent=pct+'%';document.getElementById('summaryProgress').style.width=pct+'%';
+ const d=document.getElementById('dashboardProjects');d.innerHTML=state.projects.length?state.projects.slice(0,5).map(p=>{const ms=state.materials.filter(m=>m.projectId===p.id),done=ms.filter(m=>m.bought).length;return `<div class="item"><div class="stat-icon">🏗️</div><div class="item-main"><strong>${esc(p.name)}</strong><small>${ms.length} materiais · ${done} comprados</small></div><button class="btn light" onclick="selectProject('${p.id}')">Abrir</button></div>`}).join(''):'<div class="empty"><b>Nenhuma obra cadastrada</b>Comece criando sua primeira obra.</div>';
+ document.getElementById('dashboardOffers').innerHTML=offerPreview()}
+function selectProject(id){document.getElementById('filterProject').value=id;showPage('materials');renderMaterials()}
+function renderProjects(){const el=document.getElementById('projectsList');el.innerHTML=state.projects.length?state.projects.map(p=>{const ms=state.materials.filter(m=>m.projectId===p.id),done=ms.filter(m=>m.bought).length,cost=ms.reduce((a,m)=>a+materialTotal(m),0),pct=ms.length?Math.round(done/ms.length*100):0;return `<div class="card span-6"><div class="section-head"><div><h3 style="margin:0;color:var(--navy)">${esc(p.name)}</h3><small class="muted">${esc(p.address||'Sem endereço informado')}</small></div><span class="tag">${pct}% concluído</span></div><div class="progress"><i style="width:${pct}%"></i></div><div class="row" style="margin:13px 0"><div><b>${ms.length}</b><div class="small muted">Materiais</div></div><div><b>${done}</b><div class="small muted">Comprados</div></div><div><b>${money(cost)}</b><div class="small muted">Custo previsto</div></div></div>${p.budget?`<div class="small muted">Orçamento: ${money(p.budget)} · Saldo: ${money(p.budget-cost)}</div>`:''}<div class="form-actions"><button class="btn" onclick="selectProject('${p.id}')">Ver materiais</button><button class="btn light" onclick="openProjectModal('${p.id}')">Editar</button><button class="btn danger" onclick="deleteProject('${p.id}')">Excluir</button></div></div>`}).join(''):'<div class="card span-12 empty"><b>Você ainda não cadastrou nenhuma obra.</b>Toque em “Nova obra” para começar.</div>'}
+function renderFilterOptions(){const val=document.getElementById('filterProject').value;document.getElementById('filterProject').innerHTML='<option value="all">Todas as obras</option>'+state.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');if([...document.getElementById('filterProject').options].some(o=>o.value===val))document.getElementById('filterProject').value=val;
+ const rv=document.getElementById('reportProject').value;document.getElementById('reportProject').innerHTML='<option value="all">Todas as obras</option>'+state.projects.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');if([...document.getElementById('reportProject').options].some(o=>o.value===rv))document.getElementById('reportProject').value=rv}
+function renderMaterials(){renderFilterOptions();const pid=document.getElementById('filterProject').value,status=document.getElementById('filterStatus').value,q=document.getElementById('searchMaterial').value.toLowerCase();const ms=state.materials.filter(m=>(pid==='all'||m.projectId===pid)&&(status==='all'||(status==='bought'?m.bought:!m.bought))&&(m.name+' '+m.category+' '+(m.notes||'')).toLowerCase().includes(q));const el=document.getElementById('materialsList');el.innerHTML=ms.length?`<div class="material-grid">${ms.map(m=>`<div class="material-row"><div class="topline"><strong>${esc(m.name)}</strong><span class="tag ${m.bought?'done':'pending'}">${m.bought?'Comprado':'Pendente'}</span></div><small>${esc(projectName(m.projectId))} · ${esc(m.category)}</small><div class="bottomline"><div><b>${m.qty} ${esc(m.unit)}</b><div class="small muted">${money(m.price)} / unidade · Total ${money(materialTotal(m))}</div></div><div class="item-actions"><button class="btn light" title="Editar" onclick="openMaterialModal('${m.id}')">✎</button><button class="btn ${m.bought?'light':'orange'}" title="Marcar compra" onclick="toggleBought('${m.id}')">${m.bought?'↶':'✓'}</button><button class="btn danger" title="Excluir" onclick="deleteMaterial('${m.id}')">×</button></div></div>${m.notes?`<div class="small muted" style="margin-top:7px">${esc(m.notes)}</div>`:''}</div>`).join('')}</div>`:'<div class="empty"><b>Nenhum material encontrado.</b>Adicione um material ou altere os filtros.</div>'}
+const fallbackOffers=[
+ {title:'Ferramentas para construção',description:'Furadeiras, parafusadeiras e acessórios.',category:'Ferramentas',url:'',emoji:'🛠️'},
+ {title:'Acessórios para pintura',description:'Rolos, pincéis, bandejas e fitas.',category:'Pintura',url:'',emoji:'🖌️'},
+ {title:'Medição e nivelamento',description:'Trenas, níveis e esquadros.',category:'Medição',url:'',emoji:'📏'},
+ {title:'Equipamentos de proteção',description:'Luvas, óculos, máscaras e proteção.',category:'Segurança',url:'',emoji:'🦺'}
+];
+function validHttpUrl(s){try{const u=new URL(s);return u.protocol==='https:'||u.protocol==='http:'}catch(e){return false}}
+function renderOffers(){const offers=state.offers.length?state.offers:fallbackOffers;document.getElementById('offersList').innerHTML=offers.map(o=>`<div class="card span-6"><div class="offer"><div class="offer-icon">${esc(o.emoji||'🛒')}</div><div class="offer-content"><b>${esc(o.title)}</b><span class="small muted">${esc(o.description||o.category||'Produtos para sua obra')}</span><br>${validHttpUrl(o.url)?`<a href="${esc(o.url)}" target="_blank" rel="noopener noreferrer sponsored">VER OFERTA ↗</a>`:'<span class="small muted">Configure seu link de afiliado nas configurações.</span>'}</div></div><div class="small muted" style="margin-top:9px">PUBLICIDADE · LINK DE AFILIADO</div></div>`).join('');document.getElementById('offersStatus').textContent=state.offers.length?'Ofertas carregadas da configuração remota ou importada.':'Exibindo categorias de exemplo. Adicione seus links no arquivo remoto para ativar as ofertas.'}
+function offerPreview(){const offers=(state.offers.length?state.offers:fallbackOffers).slice(0,2);return offers.map(o=>`<div class="offer" style="margin-bottom:8px"><div class="offer-icon">${esc(o.emoji||'🛒')}</div><div class="offer-content"><b>${esc(o.title)}</b><span class="small muted">${esc(o.description||'Produtos para sua obra')}</span><br>${validHttpUrl(o.url)?`<a href="${esc(o.url)}" target="_blank" rel="noopener sponsored">VER OFERTA ↗</a>`:'<span class="small muted">Link a configurar</span>'}</div></div>`).join('')}
+async function refreshOffers(){const status=document.getElementById('offersStatus');if(status)status.textContent='Buscando ofertas...';try{const response=await fetch(REMOTE_OFFERS_URL,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();if(!Array.isArray(data.offers))throw new Error('O JSON precisa conter uma lista "offers".');state.offers=data.offers.filter(o=>o&&typeof o.title==='string'&&validHttpUrl(o.url)).slice(0,30);localStorage.setItem(STORAGE_KEY,JSON.stringify(state));renderOffers();renderDashboard();toast(`${state.offers.length} oferta(s) atualizada(s)!`)}catch(e){if(status)status.textContent='Não foi possível atualizar: '+e.message+'. Verifique a URL, o JSON e a configuração CORS do servidor.';toast('Falha ao atualizar ofertas remotas.');}}
+function saveConfigUrl(){toast('O endereço das ofertas é fixo e administrado pelo responsável pelo aplicativo.');}
+function renderReport(){const pid=document.getElementById('reportProject').value;const ps=pid==='all'?state.projects:state.projects.filter(p=>p.id===pid);const ms=state.materials.filter(m=>pid==='all'||m.projectId===pid);const total=ms.reduce((a,m)=>a+materialTotal(m),0),bought=ms.filter(m=>m.bought),spent=bought.reduce((a,m)=>a+materialTotal(m),0);document.getElementById('reportContent').innerHTML=`<div class="print-only"><h1>Compra Certa Obra</h1><p>Relatório gerado em ${new Date().toLocaleString('pt-BR')}</p></div><h2 style="color:var(--navy)">Relatório de compras e materiais</h2><p class="muted small">Gerado em ${new Date().toLocaleDateString('pt-BR')}</p><div class="grid"><div class="card span-4"><div class="small muted">Obras</div><h2>${ps.length}</h2></div><div class="card span-4"><div class="small muted">Materiais</div><h2>${ms.length}</h2></div><div class="card span-4"><div class="small muted">Custo estimado</div><h2>${money(total)}</h2></div></div><div class="divider"></div>${ps.map(p=>{const list=ms.filter(m=>m.projectId===p.id);return `<h3>${esc(p.name)}</h3><p class="small muted">${esc(p.address||'')}</p><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="text-align:left;border-bottom:1px solid #aaa;padding:7px">Material</th><th style="text-align:right;border-bottom:1px solid #aaa;padding:7px">Quantidade</th><th style="text-align:right;border-bottom:1px solid #aaa;padding:7px">Unitário</th><th style="text-align:right;border-bottom:1px solid #aaa;padding:7px">Total</th><th style="text-align:left;border-bottom:1px solid #aaa;padding:7px">Situação</th></tr></thead><tbody>${list.map(m=>`<tr><td style="border-bottom:1px solid #ddd;padding:7px">${esc(m.name)}</td><td style="text-align:right;border-bottom:1px solid #ddd;padding:7px">${m.qty} ${esc(m.unit)}</td><td style="text-align:right;border-bottom:1px solid #ddd;padding:7px">${money(m.price)}</td><td style="text-align:right;border-bottom:1px solid #ddd;padding:7px">${money(materialTotal(m))}</td><td style="border-bottom:1px solid #ddd;padding:7px">${m.bought?'Comprado':'Pendente'}</td></tr>`).join('')}</tbody></table><p><b>Total da obra: ${money(list.reduce((a,m)=>a+materialTotal(m),0))}</b> · Orçamento: ${p.budget?money(p.budget):'Não informado'}</p>`}).join('')||'<p>Nenhuma obra cadastrada.</p>'}<div class="divider"></div><p><b>Total previsto:</b> ${money(total)} &nbsp; <b>Valor dos itens marcados como comprados:</b> ${money(spent)}</p><p class="small muted">Valores informados pelo usuário. Estimativas não substituem conferência de medidas e especificações técnicas.</p>`}
+function printReport(){renderReport();window.print()}
+function exportBackup(){const blob=new Blob([JSON.stringify({...state,backupDate:new Date().toISOString()},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='compra-certa-obra-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('Backup exportado.')}
+function importBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.projects)||!Array.isArray(d.materials))throw new Error('Arquivo não reconhecido.');if(!confirm('Importar backup e substituir os dados atuais?'))return;state={...DEFAULT_STATE,...d,configUrl:REMOTE_OFFERS_URL};delete state.backupDate;saveState();toast('Backup importado com sucesso.')}catch(err){toast('Não foi possível importar: '+err.message)}e.target.value=''};r.readAsText(f)}
+function clearAllData(){if(!confirm('Tem certeza? Todas as obras e materiais salvos neste aparelho serão apagados.'))return;if(!confirm('Confirme novamente para apagar definitivamente.'))return;state={...DEFAULT_STATE,configUrl:REMOTE_OFFERS_URL};saveState();toast('Dados apagados.')}
+function renderAll(){state.configUrl=REMOTE_OFFERS_URL;renderDashboard();renderProjects();renderFilterOptions();renderMaterials();renderOffers();renderReport()}
+function init(){renderAll();if(!state.projects.length){document.getElementById('welcomeText').textContent='Cadastre sua primeira obra para começar.'}refreshOffers()}
+init();
+</script>
 </body>
 </html>
