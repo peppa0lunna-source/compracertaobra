@@ -1,0 +1,25 @@
+{
+  "offers": [
+    {
+      "title": "Parafusadeira 48V com 2 Baterias e Maleta",
+      "description": "Kit multifuncional com LED, eixo flexível e níveis de torque para serviços e manutenção.",
+      "category": "Ferramentas",
+      "emoji": "🔧",
+      "url": "https://meli.la/1WW5CMk"
+    },
+    {
+      "title": "Trena Métrica Profissional de 10 metros",
+      "description": "Trena manual com trava e acabamento emborrachado para medições na obra.",
+      "category": "Medição",
+      "emoji": "📏",
+      "url": "https://meli.la/2U5xHqn"
+    },
+    {
+      "title": "Parafusadeira e Furadeira de Impacto WAP WF 700K10",
+      "description": "Ferramenta de impacto para trabalhos de perfuração e parafusamento.",
+      "category": "Ferramentas",
+      "emoji": "🛠️",
+      "url": "https://meli.la/1Y9roJ7"
+    }
+  ]
+}
